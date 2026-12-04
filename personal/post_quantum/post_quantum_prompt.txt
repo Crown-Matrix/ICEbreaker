@@ -1,0 +1,25 @@
+Perform a complete cryptographic and post-quantum security audit of my Express.js + Socket.IO repository (`ICEbreaker`), which is hosted on Render with a Turso (libSQL) cloud database.
+
+Audit every file in the codebase (especially `package.json`, `private/`, server entry points, auth handlers, Socket.IO middleware, and database connectors) against the following checklist:
+
+1. **Asymmetric Cryptography Scan (RSA / ECC / DH):**
+   - Search for any usage of `RS256`, `ES256`, `EdDSA`, `RSA`, `ECDSA`, `ECDH`, `Diffie-Hellman`, `jsonwebtoken`, `jose`, or `node:crypto` asymmetric key generation/signing (`generateKeyPair`, `createSign`, `createVerify`).
+   - Flag any dependency in `package.json` or `package-lock.json` that relies on classical public-key signatures or custom TLS agents.
+
+2. **Authentication, Session Tokens & Password Hashing:**
+   - Inspect how opaque session tokens are generated, hashed (`SHA-512`), stored, and compared. Verify that tokens use a CSPRNG (`crypto.randomUUID()` or `crypto.randomBytes()`) and check whether hash comparisons use constant-time evaluation (`crypto.timingSafeEqual()`) or indexed database lookups.
+   - Verify password hashing (`bcrypt`) configuration and salt rounds.
+   - Check session cookie flags (`httpOnly`, `Secure`, `SameSite`, expiration).
+
+3. **TLS, Render Proxy & Outbound Turso Connections:**
+   - Check `package.json` (`engines.node`) and any deployment configs (`render.yaml`, Dockerfiles, shell scripts) to verify the Node.js runtime targets Node 22.20+ or 24.5+ (which bundles OpenSSL 3.5+ for `X25519MLKEM768` hybrid post-quantum TLS on outbound requests to Turso).
+   - Check for any hardcoded `ecdhCurve`, `ciphers`, `minVersion`, or `rejectUnauthorized: false` overrides in `https`, `tls`, `fetch`, or `@libsql/client` configurations.
+   - Verify how `PROXY_HOP_AMOUNT` and Express `trust proxy` are configured for Render's reverse proxy.
+
+4. **Environment & Production Guardrails:**
+   - Verify that `TEST_MODE` and `DISABLE_RATE_LIMIT` fail closed (default to `false` if unset or malformed) so authentication and rate limiting cannot be accidentally bypassed in production.
+
+**Output Format:**
+- **Pass / Fail Summary** for each of the 4 categories above.
+- **Exact File & Line References** for any vulnerabilities, classical crypto usage, or misconfigurations found.
+- **Copy-Pasteable Code Fixes** for anything that needs hardening.
