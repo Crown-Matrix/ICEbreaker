@@ -495,8 +495,8 @@ Server-controlled cache/index rules (configured in private/admin-js/server-core.
   + already exists in server-side logic, just needs to be given obtainability via some frontend shop and write an sql function to modify a users account tier.
 - Add prevention for css injection XSS
   + I am going to delay for the end because of how much styling reworking it will take
-- [SEO specifications](./seo-todo.md)
-- [Auth remediation checklist](./auth-todo.md)
+- [SEO specifications](./personal/todos/seo-todo.md)
+- [Auth remediation checklist](./personal/todos/auth-todo.md)
 
 
 
