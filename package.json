@@ -1,6 +1,5 @@
 {
   "dependencies": {
-    "@libsql/client": "^0.17.4",
     "bcrypt": "^6.0.0",
     "better-sqlite3": "^12.11.1",
     "bootstrap": "^5.3.8",
@@ -8,8 +7,8 @@
     "express": "^5.2.1",
     "express-rate-limit": "^8.6.1",
     "helmet": "^8.3.0",
-    "socket.io": "^4.8.3",
-    "socket.io-client": "^4.8.3"
+    "libsql": "^0.5.29",
+    "socket.io": "^4.8.3"
   },
   "scripts": {
     "archive": "bash personal/shell/archive.sh",
