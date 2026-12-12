@@ -497,6 +497,8 @@ Server-controlled cache/index rules (configured in private/admin-js/server-core.
   + I am going to delay for the end because of how much styling reworking it will take
 - [SEO specifications](./personal/todos/seo-todo.md)
 - [Auth remediation checklist](./personal/todos/auth-todo.md)
+- **Multiplayer** - keep players from playing against themselves in another tab
+  + Purposely left out to allow for easy multiplayer testing, probably wouldn't take very long
 
 
 
